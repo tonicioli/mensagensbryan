@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Scripts — Crédito com Garantia de Imóvel</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scripts Crédito">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F5F4FB;min-height:100vh;}
+.header{background:#26215C;padding:1.25rem 1rem 1rem;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;}
+.hicon{width:42px;height:42px;border-radius:10px;background:#534AB7;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.htitle{font-size:16px;font-weight:600;color:#fff;margin:0 0 2px;}
+.hsub{font-size:12px;color:#AFA9EC;margin:0;}
+.body{padding:1rem;max-width:480px;margin:0 auto;padding-bottom:2rem;}
+.name-box{background:#fff;border-radius:12px;padding:1rem;margin-bottom:1rem;border:0.5px solid #E0DEF5;}
+.name-box label{font-size:12px;color:#888;display:block;margin-bottom:6px;}
+.name-box input{width:100%;border:0.5px solid #D0CEE8;border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;color:#1a1a2e;background:#FAFAFA;outline:none;transition:border 0.15s,box-shadow 0.15s;}
+.name-box input:focus{border-color:#534AB7;box-shadow:0 0 0 3px #EEEDFE;}
+.slabel{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 8px;display:block;}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem;}
+.cat-btn{background:#fff;border:0.5px solid #E0DEF5;border-radius:10px;padding:12px 10px;cursor:pointer;text-align:left;transition:all 0.15s;width:100%;}
+.cat-btn:active{transform:scale(0.97);}
+.cat-btn.active{border:1.5px solid #534AB7;background:#EEEDFE;}
+.cat-btn.active .ct{color:#3C3489;}
+.ci{font-size:20px;display:block;margin-bottom:4px;}
+.ct{font-size:13px;font-weight:600;color:#1a1a2e;display:block;}
+.cd{font-size:11px;color:#888;display:block;margin-top:2px;}
+.scripts-wrap{display:flex;flex-direction:column;gap:10px;}
+.scard{background:#fff;border-radius:12px;border:0.5px solid #E0DEF5;padding:1rem;transition:border 0.2s,background 0.2s;}
+.scard.ok{border-color:#0F6E56;background:#F0FBF6;}
+.stag{font-size:11px;font-weight:600;color:#534AB7;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;display:block;}
+.swhen{font-size:11px;color:#888;font-style:italic;margin-bottom:10px;display:block;}
+.stext{font-size:14px;color:#1a1a2e;line-height:1.7;margin-bottom:14px;}
+.cbtn{width:100%;padding:11px;border-radius:8px;border:0.5px solid #534AB7;background:transparent;color:#3C3489;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s;font-family:inherit;}
+.cbtn:active{transform:scale(0.98);background:#EEEDFE;}
+.cbtn.ok{background:#E1F5EE;border-color:#0F6E56;color:#085041;}
+.empty{text-align:center;padding:2.5rem 1rem;color:#888;}
+.eicon{font-size:32px;display:block;margin-bottom:10px;}
+.etext{font-size:14px;line-height:1.6;}
+.footer{text-align:center;padding:1.5rem 0 0.5rem;color:#AFA9EC;font-size:11px;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="hicon">💬</div>
+  <div>
+    <p class="htitle">Scripts de prospecção</p>
+    <p class="hsub">Crédito com garantia de imóvel</p>
+  </div>
+</div>
+
+<div class="body">
+  <div class="name-box">
+    <label for="nome">Nome do lead (personaliza o script automaticamente)</label>
+    <input id="nome" type="text" placeholder="Ex: João, Maria, Carlos..." oninput="atualizar()">
+  </div>
+
+  <span class="slabel">Qual é a situação?</span>
+
+  <div class="cat-grid">
+    <button class="cat-btn" onclick="selecionar(this,'abertura')"><span class="ci">👋</span><span class="ct">Abertura</span><span class="cd">Primeiro contato</span></button>
+    <button class="cat-btn" onclick="selecionar(this,'qualificacao')"><span class="ci">🔍</span><span class="ct">Qualificação</span><span class="cd">Entender o lead</span></button>
+    <button class="cat-btn" onclick="selecionar(this,'passagem')"><span class="ci">🔥</span><span class="ct">Passagem</span><span class="cd">Passar pro pai</span></button>
+    <button class="cat-btn" onclick="selecionar(this,'followup')"><span class="ci">⏰</span><span class="ct">Follow-up</span><span class="cd">Sem resposta</span></button>
+    <button class="cat-btn" onclick="selecionar(this,'objecoes')"><span class="ci">🛡️</span><span class="ct">Objeções</span><span class="cd">Lead resistente</span></button>
+    <button class="cat-btn" onclick="selecionar(this,'voz')"><span class="ci">🎙️</span><span class="ct">Nota de voz</span><span class="cd">Roteiro de áudio</span></button>
+  </div>
+
+  <div id="area">
+    <div class="empty">
+      <span class="eicon">👆</span>
+      <p class="etext">Digite o nome do lead e escolha a situação para ver os scripts prontos</p>
+    </div>
+  </div>
+
+  <p class="footer">Operação Crédito · Troque apenas o [nome]</p>
+</div>
+
+<script>
+const S={
+  abertura:[
+    {tag:"Comentou em post de concorrente — pediu info",q:"Usar em até 2h após o comentário",t:"Oi [nome], tudo bem? Vi que você tem interesse em crédito com garantia de imóvel. Trabalho com isso de forma bem personalizada — bem diferente das financeiras. Posso te explicar como funciona no seu caso? É rápido e sem compromisso!"},
+    {tag:"Comentou algo genérico no concorrente",q:"Usar em até 2h após o comentário",t:"Oi [nome]! Vi que você se interessou pelo assunto de crédito. Trabalho exatamente com isso e atendo de forma bem direta — sem burocracia. Me conta um pouco da sua situação? Quero ver se consigo te ajudar!"},
+    {tag:"Comentou nos posts de vocês",q:"Usar em até 30 minutos após o comentário",t:"Oi [nome]! Vi seu comentário aqui no post. Fico feliz que tenha se interessado! Me conta um pouquinho sobre sua situação pra eu ver a melhor forma de te ajudar?"},
+    {tag:"Respondeu enquete do Story",q:"Usar imediatamente após a resposta",t:"Oi [nome]! Vi sua resposta aqui no Story. Trabalho com crédito com garantia de imóvel e posso te mostrar uma alternativa bem melhor que os bancos normais. Quer saber mais?"},
+    {tag:"Lead pergunta como você o encontrou",q:"Quando o lead perguntar de onde você veio",t:"Vi que você estava buscando informação sobre o assunto no Instagram — e como trabalho exatamente com isso, quis me apresentar! Mas sem compromisso nenhum, tá? Se não fizer sentido pra você, tudo bem!"}
+  ],
+  qualificacao:[
+    {tag:"Qualificação padrão",q:"Sempre que o lead responder com interesse",t:"Que ótimo! Só duas perguntinhas rápidas pra eu te ajudar melhor: seu imóvel é quitado ou ainda tem financiamento? E você precisa do crédito mais pra capital de giro, investimento ou quitar dívidas?"},
+    {tag:"Lead quer pular para os valores",q:"Quando disser 'só me manda os valores'",t:"Claro, consigo te passar valores sim! Só preciso de duas informações rápidas pra montar algo certeiro pra você: seu imóvel é quitado ou financiado? E qual valor você está pensando? Assim a simulação já sai personalizada!"}
+  ],
+  passagem:[
+    {tag:"Passagem padrão — lead qualificado",q:"Após as 2 perguntas respondidas. Avisar QUENTE no grupo antes!",t:"Perfeito [nome], você se encaixa sim! Vou te conectar agora com o nosso especialista — ele já atendeu muitos casos iguais ao seu e vai montar uma proposta personalizada pra você. Um momento!"},
+    {tag:"Lead impaciente",q:"Quando perguntar 'quanto tempo demora?'",t:"Rapidinho! Ele está finalizando um atendimento agora e já te chama. Você já me disse que o imóvel é [quitado/financiado] e precisa de [valor/finalidade] — estou passando tudo pra ele pra agilizar."}
+  ],
+  followup:[
+    {tag:"Primeiro follow-up",q:"48h sem resposta",t:"Oi [nome], tudo bem? Só passando pra ver se ainda tem interesse. Consigo uma simulação rápida pra você hoje ainda se quiser!"},
+    {tag:"Segundo e último follow-up",q:"4 dias sem resposta — não insistir mais após isso",t:"Oi [nome]! Última tentativa por aqui. Se em algum momento precisar de crédito com condições melhores que os bancos, pode me chamar. Boa sorte!"},
+    {tag:"Lead sumiu após mostrar interesse",q:"Chegou a responder mas parou no meio",t:"Oi [nome]! Vi que a gente estava conversando por aqui. Aconteceu alguma coisa? Ainda consigo montar aquela simulação pra você se quiser — fica a oferta em aberto!"}
+  ],
+  objecoes:[
+    {tag:"Não tenho interesse",q:"",t:"Tudo bem, sem problema! Se em algum momento precisar de crédito com condições melhores que os bancos, pode me chamar. Boa sorte!"},
+    {tag:"Já estou sendo atendido",q:"",t:"Que ótimo! Só uma coisa: você já tem a taxa confirmada? Às vezes consigo condições melhores — vale comparar antes de assinar. Quer dar uma olhada?"},
+    {tag:"Tenho medo de perder o imóvel",q:"",t:"Entendo, essa dúvida é super comum! O imóvel fica como garantia mas você continua morando normalmente — ele só estaria em risco em casos extremos de inadimplência total. A grande maioria quita sem problema. Quer que eu te explique melhor?"},
+    {tag:"Imóvel está no nome de outra pessoa",q:"",t:"Tem solução sim! O titular pode participar da operação junto com você. Me conta: é cônjuge, pai ou sócio? Vejo o que consigo fazer!"},
+    {tag:"Imóvel ainda é financiado",q:"",t:"Também tem como! Dependendo do saldo devedor e do valor do imóvel ainda consigo fazer. Me fala: qual o valor aproximado do imóvel e quanto falta pagar?"},
+    {tag:"Está caro / quero taxa menor",q:"",t:"Entendo! Essa taxa já é bem abaixo do mercado. Mas me fala: qual taxa você tinha em mente? Às vezes consigo negociar dependendo do perfil e do valor."},
+    {tag:"Não tenho tempo agora",q:"",t:"Sem problema! Quando seria um bom momento — amanhã de manhã ou à tarde? Posso te mandar uma simulação por aqui mesmo, você lê quando tiver tempo!"}
+  ],
+  voz:[
+    {tag:"Roteiro de nota de voz — após 1ª resposta positiva",q:"Gravar naturalmente, sem ler. Duração: ~30 segundos.",t:"[nome], que bom que você respondeu! Então, o crédito com garantia de imóvel funciona assim: você usa o imóvel como garantia mas continua morando normalmente — por isso os juros são muito menores que qualquer outro crédito. Pra te dar uma simulação certeira preciso só de duas informações. Pode me responder aqui?"}
+  ]
+};
+
+let cat=null;
+
+function selecionar(btn,c){
+  cat=c;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function atualizar(){if(cat)render();}
+
+function getNome(){
+  const v=document.getElementById('nome').value.trim();
+  return v||'[nome]';
+}
+
+function render(){
+  const area=document.getElementById('area');
+  const nome=getNome();
+  const lista=S[cat]||[];
+  area.innerHTML='<div class="scripts-wrap">'+lista.map((s,i)=>{
+    const txt=s.t.replace(/\[nome\]/g,nome);
+    return `<div class="scard" id="c${i}">
+      <span class="stag">${s.tag}</span>
+      ${s.q?`<span class="swhen">${s.q}</span>`:''}
+      <p class="stext">${txt}</p>
+      <button class="cbtn" id="b${i}" onclick="copiar(${i})">📋 Copiar mensagem</button>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+function copiar(i){
+  const nome=getNome();
+  const lista=S[cat]||[];
+  const txt=lista[i].t.replace(/\[nome\]/g,nome);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>feedback(i));
+  } else {
+    const ta=document.createElement('textarea');
+    ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{document.execCommand('copy');feedback(i);}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+function feedback(i){
+  const btn=document.getElementById('b'+i);
+  const card=document.getElementById('c'+i);
+  btn.textContent='✅ Copiado!';
+  btn.classList.add('ok');
+  card.classList.add('ok');
+  setTimeout(()=>{
+    btn.textContent='📋 Copiar mensagem';
+    btn.classList.remove('ok');
+    card.classList.remove('ok');
+  },2500);
+}
+</script>
+</body>
+</html>
